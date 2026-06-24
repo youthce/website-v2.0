@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>产品展示原型</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E">
+  <style>
+    :root {
+      --portfolio-width: 1920;
+      --portfolio-height: 1080;
+      --portfolio-ratio: calc(var(--portfolio-width) / var(--portfolio-height));
+      --frame-width: 1396;
+      --frame-height: 860;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #f6f8fc;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      background: #edf8f3;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #portfolio {
+      position: relative;
+      width: min(100vw, calc(100vh * var(--portfolio-ratio)));
+      height: min(100vh, calc(100vw / var(--portfolio-ratio)));
+      overflow: hidden;
+      background: #edf8f3;
+      isolation: isolate;
+      user-select: none;
+    }
+
+    .portfolio-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #prototype {
+      position: absolute;
+      left: calc((648 / var(--portfolio-width)) * 100%);
+      top: calc((226 / var(--portfolio-height)) * 100%);
+      width: calc((1396 / var(--portfolio-width)) * 100%);
+      height: calc((860 / var(--portfolio-height)) * 100%);
+      overflow: hidden;
+      background: #fff;
+      touch-action: manipulation;
+      z-index: 2;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      opacity: 0;
+      transition: opacity 180ms ease-out;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .screen.is-active {
+      opacity: 1;
+    }
+
+    #hotspots {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+
+    .hotspot {
+      position: absolute;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: transparent;
+      appearance: none;
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <main id="portfolio" aria-label="作品集产品展示">
+    <img class="portfolio-bg" src="./assets/portfolio-bg.png" alt="">
+    <section id="prototype" aria-label="可点击产品原型">
+      <img class="screen" id="screen-s1" src="./assets/screen-1.png" alt="">
+      <img class="screen is-active" id="screen-s2" src="./assets/screen-2.png" alt="">
+      <img class="screen" id="screen-s3" src="./assets/screen-3.png" alt="">
+      <img class="screen" id="screen-s4" src="./assets/screen-4.png" alt="">
+      <img class="screen" id="screen-s5" src="./assets/screen-5.png" alt="">
+      <img class="screen" id="screen-s6" src="./assets/screen-6.png" alt="">
+      <div id="hotspots"></div>
+    </section>
+  </main>
+
+  <script>
+    const FRAME = { width: 1396, height: 860 };
+
+    const screens = {
+      s1: {
+        elementId: "screen-s1",
+        hotspots: [
+          { label: "选择首位待就诊患者", x: 18, y: 140, width: 290, height: 116, to: "s2" },
+          { label: "打开历史记录", x: 96, y: 50, width: 92, height: 36, to: "s2" }
+        ]
+      },
+      s2: {
+        elementId: "screen-s2",
+        hotspots: [
+          { label: "返回待就诊", x: 10, y: 50, width: 94, height: 36, to: "s1" },
+          { label: "检查记录", x: 64, y: 98, width: 62, height: 34, to: "s3" },
+          { label: "处方记录", x: 123, y: 98, width: 62, height: 34, to: "s4" },
+          { label: "训练记录", x: 182, y: 98, width: 72, height: 34, to: "s5" },
+          { label: "开具处方", x: 824, y: 718, width: 140, height: 32, to: "s6" }
+        ]
+      },
+      s3: {
+        elementId: "screen-s3",
+        hotspots: [
+          { label: "返回待就诊", x: 10, y: 50, width: 94, height: 36, to: "s1" },
+          { label: "历史全部", x: 20, y: 98, width: 46, height: 34, to: "s2" },
+          { label: "处方记录", x: 123, y: 98, width: 62, height: 34, to: "s4" },
+          { label: "训练记录", x: 182, y: 98, width: 72, height: 34, to: "s5" },
+          { label: "开具处方", x: 824, y: 718, width: 140, height: 32, to: "s6" }
+        ]
+      },
+      s4: {
+        elementId: "screen-s4",
+        hotspots: [
+          { label: "返回待就诊", x: 10, y: 50, width: 94, height: 36, to: "s1" },
+          { label: "历史全部", x: 20, y: 98, width: 46, height: 34, to: "s2" },
+          { label: "检查记录", x: 64, y: 98, width: 62, height: 34, to: "s3" },
+          { label: "训练记录", x: 182, y: 98, width: 72, height: 34, to: "s5" },
+          { label: "开具处方", x: 824, y: 718, width: 140, height: 32, to: "s6" }
+        ]
+      },
+      s5: {
+        elementId: "screen-s5",
+        hotspots: [
+          { label: "返回待就诊", x: 10, y: 50, width: 94, height: 36, to: "s1" },
+          { label: "历史全部", x: 20, y: 98, width: 46, height: 34, to: "s2" },
+          { label: "检查记录", x: 64, y: 98, width: 62, height: 34, to: "s3" },
+          { label: "处方记录", x: 123, y: 98, width: 62, height: 34, to: "s4" },
+          { label: "开具处方", x: 824, y: 718, width: 140, height: 32, to: "s6" }
+        ]
+      },
+      s6: {
+        elementId: "screen-s6",
+        hotspots: [
+          { label: "返回待就诊", x: 628, y: 504, width: 140, height: 36, to: "s1" }
+        ]
+      }
+    };
+
+    const hotspotLayer = document.getElementById("hotspots");
+    const allScreenIds = Object.keys(screens);
+    let currentScreen = normalizeScreen(location.hash.replace("#", "")) || "s2";
+
+    function normalizeScreen(id) {
+      return Object.prototype.hasOwnProperty.call(screens, id) ? id : null;
+    }
+
+    function toPercent(value, dimension) {
+      return `${(value / dimension) * 100}%`;
+    }
+
+    function setHash(screenId, replace = false) {
+      const target = `#${screenId}`;
+      if (location.hash === target) return;
+      if (replace) {
+        history.replaceState(null, "", target);
+      } else {
+        history.pushState(null, "", target);
+      }
+    }
+
+    function showScreen(screenId, replaceHistory = false) {
+      const next = normalizeScreen(screenId) || "s1";
+      currentScreen = next;
+
+      for (const id of allScreenIds) {
+        document.getElementById(screens[id].elementId).classList.toggle("is-active", id === next);
+      }
+
+      hotspotLayer.replaceChildren();
+      for (const hotspot of screens[next].hotspots) {
+        const button = document.createElement("button");
+        button.className = "hotspot";
+        button.type = "button";
+        button.setAttribute("aria-label", hotspot.label);
+        button.style.left = toPercent(hotspot.x, FRAME.width);
+        button.style.top = toPercent(hotspot.y, FRAME.height);
+        button.style.width = toPercent(hotspot.width, FRAME.width);
+        button.style.height = toPercent(hotspot.height, FRAME.height);
+        button.addEventListener("click", () => showScreen(hotspot.to));
+        hotspotLayer.appendChild(button);
+      }
+
+      setHash(next, replaceHistory);
+    }
+
+    window.addEventListener("popstate", () => {
+      showScreen(location.hash.replace("#", ""), true);
+    });
+
+    window.addEventListener("hashchange", () => {
+      const hashScreen = normalizeScreen(location.hash.replace("#", ""));
+      if (hashScreen && hashScreen !== currentScreen) showScreen(hashScreen, true);
+    });
+
+    for (const id of allScreenIds) {
+      const image = new Image();
+      image.src = `./assets/screen-${id.slice(1)}.png`;
+    }
+
+    showScreen(currentScreen, true);
+  </script>
+</body>
+</html>
